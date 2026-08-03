@@ -7,6 +7,7 @@ package ca.sheridancollege.project;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Scanner;
 
 /**
  * The class that models your game. You should create a more specific child of this class and instantiate the methods
@@ -16,22 +17,36 @@ import java.util.List;
  * @author Paul Bonenfant Jan 2020
  */
 
-public class Game {
+public class Game extends BlackJack {
     private List<Player> players;
     private GroupOfCards deck;
     private int roundNumber;
 
     public Game(String name) {
+        super(name);
         this.players = new ArrayList<>();
         this.deck = new GroupOfCards(52);
         this.roundNumber = 1;
     }
 
     public void addPlayer(Player player) {
-        players.add(player);
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("How Many Players?");
+        int numPlayers = scanner.nextInt();
+        if (numPlayers < 1) {
+            System.out.println("At least one player is required.");
+            scanner.close();
+            return;
+        }
+        for (int i = 0; i < numPlayers; i++) {
+            Player newPlayer = new Player("Player " + (i + 1));
+            players.add(newPlayer);
+        }
+        scanner.close();
     }
 
-    public void startGame() {
+    @Override
+    public void play() {
         if (players.size() < 2) {
             System.out.println("Need at least one player and one dealer.");
             return;
