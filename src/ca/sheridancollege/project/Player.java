@@ -54,6 +54,10 @@ public class Player {
     }
 
     public void playTurn(GroupOfCards deck) {
+        playTurn(deck, new Scanner(System.in));
+    }
+
+    public void playTurn(GroupOfCards deck, Scanner scanner) {
         if (isDealer) {
             // Simple dealer logic: hit until total >= 17
             while (hand.getTotal() < 17) {
@@ -62,7 +66,6 @@ public class Player {
             stand();
         } else {
             // Simple console-based player logic
-            Scanner scanner = new Scanner(System.in);
             while (!hand.isBust()) {
                 System.out.println(name + "'s hand: " + hand);
                 System.out.print("Hit or stand (h/s)? ");

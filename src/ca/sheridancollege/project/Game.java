@@ -21,28 +21,28 @@ public class Game extends BlackJack {
     private List<Player> players;
     private GroupOfCards deck;
     private int roundNumber;
+    private Scanner scanner;
 
     public Game(String name) {
         super(name);
         this.players = new ArrayList<>();
         this.deck = new GroupOfCards(52);
         this.roundNumber = 1;
+        this.scanner = new Scanner(System.in);
     }
 
     public void addPlayer(Player player) {
-        Scanner scanner = new Scanner(System.in);
         System.out.println("How Many Players?");
         int numPlayers = scanner.nextInt();
+        scanner.nextLine(); // Consume the newline
         if (numPlayers < 1) {
             System.out.println("At least one player is required.");
-            scanner.close();
             return;
         }
         for (int i = 0; i < numPlayers; i++) {
             Player newPlayer = new Player("Player " + (i + 1));
             players.add(newPlayer);
         }
-        scanner.close();
     }
 
     @Override
@@ -83,7 +83,7 @@ public class Game extends BlackJack {
         // Each non-dealer plays
         for (Player p : players) {
             if (!p.isDealer()) {
-                p.playTurn(deck);
+                p.playTurn(deck, scanner);
             }
         }
 
@@ -91,7 +91,7 @@ public class Game extends BlackJack {
         Player dealer = getDealer();
         if (dealer != null) {
             System.out.println("Dealer's turn...");
-            dealer.playTurn(deck);
+            dealer.playTurn(deck, scanner);
         }
 
         declareWinner();
@@ -138,5 +138,9 @@ public class Game extends BlackJack {
                 System.out.println("Push (tie).");
             }
         }
+    }
+
+    public ArrayList<Player> getPlayers() {
+        return (ArrayList<Player>) players;
     }
 }
