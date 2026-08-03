@@ -6,7 +6,7 @@
 package Test;
 
 import ca.sheridancollege.project.Card;
-import ca.sheridancollege.project.Deck;
+import ca.sheridancollege.project.GroupOfCards;
 import ca.sheridancollege.project.Game;
 import ca.sheridancollege.project.Hand;
 import ca.sheridancollege.project.Player;
