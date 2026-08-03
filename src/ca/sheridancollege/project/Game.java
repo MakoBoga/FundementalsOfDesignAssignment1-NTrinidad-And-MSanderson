@@ -107,6 +107,7 @@ public class Game extends BlackJack {
         return null;
     }
 
+    @Override
     public void declareWinner() {
         Player dealer = getDealer();
         int dealerTotal = dealer != null ? dealer.getHand().getTotal() : 0;
