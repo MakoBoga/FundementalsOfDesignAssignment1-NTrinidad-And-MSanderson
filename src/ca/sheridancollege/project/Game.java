@@ -6,6 +6,7 @@
 package ca.sheridancollege.project;
 
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  * The class that models your game. You should create a more specific child of this class and instantiate the methods
@@ -14,45 +15,113 @@ import java.util.ArrayList;
  * @author dancye
  * @author Paul Bonenfant Jan 2020
  */
-public abstract class Game {
 
-    private final String name;//the title of the game
-    private ArrayList<Player> players;// the players of the game
+public class Game {
+    private List<Player> players;
+    private GroupOfCards deck;
+    private int roundNumber;
 
     public Game(String name) {
-        this.name = name;
-        players = new ArrayList();
+        this.players = new ArrayList<>();
+        this.deck = new GroupOfCards(52);
+        this.roundNumber = 1;
     }
 
-    /**
-     * @return the name
-     */
-    public String getName() {
-        return name;
+    public void addPlayer(Player player) {
+        players.add(player);
     }
 
-    /**
-     * @return the players of this game
-     */
-    public ArrayList<Player> getPlayers() {
-        return players;
+    public void startGame() {
+        if (players.size() < 2) {
+            System.out.println("Need at least one player and one dealer.");
+            return;
+        }
+        System.out.println("Starting Blackjack game...");
+        playRound();
     }
 
-    /**
-     * @param players the players of this game
-     */
-    public void setPlayers(ArrayList<Player> players) {
-        this.players = players;
+    public void dealInitialCards() {
+        // Each player gets 2 cards
+        for (int i = 0; i < 2; i++) {
+            for (Player p : players) {
+                p.getHand().addCard(deck.drawCard());
+            }
+        }
     }
 
-    /**
-     * Play the game. This might be one method or many method calls depending on your game.
-     */
-    public abstract void play();
+    public void playRound() {
+        System.out.println("Round " + roundNumber);
+        dealInitialCards();
 
-    /**
-     * When the game is over, use this method to declare and display a winning player.
-     */
-    public abstract void declareWinner();
+        // Show initial hands
+        for (Player p : players) {
+            System.out.println(p.getName() + " initial hand: " + p.getHand());
+        }
 
-}//end class
+        // Check for immediate blackjack
+        for (Player p : players) {
+            if (!p.isDealer() && p.getHand().hasBlackjack()) {
+                System.out.println(p.getName() + " has Blackjack!");
+            }
+        }
+
+        // Each non-dealer plays
+        for (Player p : players) {
+            if (!p.isDealer()) {
+                p.playTurn(deck);
+            }
+        }
+
+        // Dealer plays
+        Player dealer = getDealer();
+        if (dealer != null) {
+            System.out.println("Dealer's turn...");
+            dealer.playTurn(deck);
+        }
+
+        declareWinner();
+        roundNumber++;
+    }
+
+    private Player getDealer() {
+        for (Player p : players) {
+            if (p.isDealer()) {
+                return p;
+            }
+        }
+        return null;
+    }
+
+    public void declareWinner() {
+        Player dealer = getDealer();
+        int dealerTotal = dealer != null ? dealer.getHand().getTotal() : 0;
+        boolean dealerBust = dealer != null && dealer.getHand().isBust();
+
+        System.out.println("Dealer's hand: " + (dealer != null ? dealer.getHand() : "None"));
+
+        for (Player p : players) {
+            if (p.isDealer()) continue;
+
+            int playerTotal = p.getHand().getTotal();
+            boolean playerBust = p.getHand().isBust();
+
+            System.out.print(p.getName() + " (" + playerTotal + "): ");
+
+            if (playerBust) {
+                System.out.println("Bust — loses.");
+            } else if (dealerBust) {
+                System.out.println("Dealer busts — " + p.getName() + " wins.");
+            } else if (p.getHand().hasBlackjack() && !dealer.getHand().hasBlackjack()) {
+                System.out.println("Blackjack — wins!");
+            } else if (dealer.getHand().hasBlackjack() && !p.getHand().hasBlackjack()) {
+                System.out.println("Dealer has Blackjack — loses.");
+            } else if (playerTotal > dealerTotal) {
+                System.out.println("Wins.");
+            } else if (playerTotal < dealerTotal) {
+                System.out.println("Loses.");
+            } else {
+                System.out.println("Push (tie).");
+            }
+        }
+    }
+}
