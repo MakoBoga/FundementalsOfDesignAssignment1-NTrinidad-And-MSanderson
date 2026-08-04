@@ -1,18 +1,10 @@
 /**
- * SYST 17796 Project Base code.
- * Students can modify and extend to implement their game.
- * Add your name as an author and the date!
+ * Nicholas Trinidad, Matthew Sanderson
+ * 04/08/2026
  */
 package ca.sheridancollege.project;
 
 import java.util.Scanner;
-
-/**
- * A class that models each Player in the game. Players have an identifier, which should be unique.
- *
- * @author dancye
- * @author Paul Bonenfant Jan 2020
- */
 
 public class Player {
     private String name;

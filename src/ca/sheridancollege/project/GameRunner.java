@@ -2,6 +2,10 @@ package ca.sheridancollege.project;
 
 /**
  * The main class that runs the BlackJack game.
+ * /**
+ * Nicholas Trinidad, Matthew Sanderson
+ * 04/08/2026
+ */
  */
 
 public class GameRunner {
